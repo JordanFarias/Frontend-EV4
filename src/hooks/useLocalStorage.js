@@ -1,8 +1,8 @@
 import { useState, useEffect } from "react";
 
-/**
- * Hook que sincroniza un estado de React con localStorage.
- * Recupera automáticamente la información al recargar la aplicación.
+/*
+ Hook que sincroniza un estado de React con localStorage.
+ Recupera automaticamente la información al recargar la aplicación.
  */
 export function useLocalStorage(key, valorInicial) {
   const [valor, setValor] = useState(() => {
