@@ -23,7 +23,7 @@ export default function DogCard({ perro, onEditar, onEliminar }) {
 
       <div className="flex items-start justify-between">
         <div>
-          <h3 className="text-base font-semibold text-gray-800">{perro.nombre}</h3>
+         <h3 className="text-base font-semibold text-teal-800">{perro.nombre}</h3>
           <p className="text-sm text-gray-500">{perro.raza}</p>
         </div>
         <span

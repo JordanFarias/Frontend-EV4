@@ -19,7 +19,7 @@ export default function Pagination({ paginaActual, totalPaginas, onCambiarPagina
           onClick={() => onCambiarPagina(pagina)}
           className={`w-8 h-8 rounded-lg text-sm transition-colors ${
             pagina === paginaActual
-              ? "bg-gray-800 text-white"
+              ? "bg-teal-700 text-white"
               : "border border-gray-300 text-gray-600 hover:bg-gray-50"
           }`}
         >

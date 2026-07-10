@@ -15,8 +15,14 @@ export default function DogForm({ onGuardar, perroEditando, onCancelarEdicion })
     }
   }, [perroEditando]);
 
+  const REGEX_SOLO_LETRAS = /^[A-Za-zÁÉÍÓÚáéíóúÑñ\s]*$/;
   function handleChange(e) {
     const { name, value } = e.target;
+
+    if (name === "raza") {
+      if (!REGEX_SOLO_LETRAS.test(value)) return;
+    }
+
     setForm((prev) => ({ ...prev, [name]: value }));
   }
 
@@ -24,7 +30,11 @@ export default function DogForm({ onGuardar, perroEditando, onCancelarEdicion })
     const nuevosErrores = {};
 
     if (!form.nombre.trim()) nuevosErrores.nombre = "El nombre es obligatorio.";
-    if (!form.raza.trim()) nuevosErrores.raza = "La raza es obligatoria.";
+    if (!form.raza.trim()) {
+      nuevosErrores.raza = "La raza es obligatoria.";
+    } else if (!REGEX_SOLO_LETRAS.test(form.raza)) {
+      nuevosErrores.raza = "La raza solo puede contener letras.";
+    }
 
     if (form.edad === "" || form.edad === null) {
       nuevosErrores.edad = "La edad es obligatoria.";
@@ -67,7 +77,7 @@ export default function DogForm({ onGuardar, perroEditando, onCancelarEdicion })
   }
 
   const inputClase =
-    "w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-gray-400";
+    "w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-teal-500";
   const labelClase = "block text-sm font-medium text-gray-600 mb-1";
   const errorClase = "text-xs text-red-500 mt-1";
 
@@ -76,7 +86,7 @@ export default function DogForm({ onGuardar, perroEditando, onCancelarEdicion })
       onSubmit={handleSubmit}
       className="bg-white border border-gray-200 rounded-2xl shadow-sm p-6 space-y-4"
     >
-      <h2 className="text-lg font-semibold text-gray-800">
+      <h2 className="text-lg font-semibold text-teal-800">
         {perroEditando ? "Editar perro" : "Registrar nuevo perro"}
       </h2>
 
@@ -176,7 +186,7 @@ export default function DogForm({ onGuardar, perroEditando, onCancelarEdicion })
       <div className="flex gap-3 pt-2">
         <button
           type="submit"
-          className="rounded-lg bg-gray-800 px-4 py-2 text-sm font-medium text-white hover:bg-gray-700 transition-colors"
+          className="rounded-lg bg-teal-700 px-4 py-2 text-sm font-medium text-white hover:bg-teal-800 transition-colors"
         >
           {perroEditando ? "Guardar cambios" : "Agregar perro"}
         </button>

@@ -64,12 +64,15 @@ function App() {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      <header className="bg-white border-b border-gray-200">
-        <div className="max-w-5xl mx-auto px-4 py-6">
-          <h1 className="text-2xl font-bold text-gray-800">Gestión de Adopción de Perros</h1>
-          <p className="text-sm text-gray-500 mt-1">
-            Refugio de razas grandes — administra los perros disponibles para adopción.
-          </p>
+      <header className="bg-white border-b border-teal-100">
+        <div className="max-w-5xl mx-auto px-4 py-5 flex items-center gap-4">
+          <img src="/logo.png" alt="Logo refugio" className="w-14 h-14 object-contain" />
+          <div>
+            <h1 className="text-2xl font-bold text-teal-800">Gestión de Adopción de Perros</h1>
+            <p className="text-sm text-gray-500 mt-1">
+              Refugio de razas grandes — administra los perros disponibles para adopción.
+            </p>
+          </div>
         </div>
       </header>
 
@@ -82,7 +85,7 @@ function App() {
 
         <div className="space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-            <h2 className="text-lg font-semibold text-gray-800">
+            <h2 className="text-lg font-semibold text-teal-800">
               Perros registrados{" "}
               <span className="text-sm font-normal text-gray-400">
                 ({perrosFiltrados.length})
